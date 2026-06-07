@@ -4,7 +4,7 @@ import L from "leaflet";
 import confetti from "canvas-confetti";
 import { 
   Compass, Navigation, Bus, Bike, Clock, RefreshCw, 
-  ExternalLink, Info, Map
+  ExternalLink, Info, Map 
 } from "lucide-react";
 
 const geographicalGrid = {
@@ -79,8 +79,6 @@ export default function App() {
     else if (transportMode === "bike") travelAdvice = "Two-wheelers must proceed to assigned security parking rows.";
 
     const compiledDurationMins = Math.round(distance * baselineSpeed);
-    
-    // Exact structural URL configuration engine to relay spatial data parameters straight to Google Maps application instances
     const structuredGoogleMapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${currentSourceData.lat},${currentSourceData.lng}&destination=${currentDestData.lat},${currentDestData.lng}&travelmode=${transportMode === "walk" ? "walking" : "driving"}`;
 
     return { durationMins: compiledDurationMins, adviceString: travelAdvice, redirectUrl: structuredGoogleMapsUrl };
@@ -101,8 +99,10 @@ export default function App() {
       {/* SOLID CORE GLASS CURSOR POINTER */}
       <div className="ui-premium-cursor hidden md:block" style={{ transform: `translate3d(${cursorPos.x - 6}px, ${cursorPos.y - 6}px, 0)` }} />
 
-      {/* HEADER ROW BAR (FULLY HIGHLIGHTED CONTRAST TEXT VISIBILITY) */}
-      <header style={{ backgroundColor: '#ffffff', borderRadius: '16px' }} className="h-20 border border-slate-200/80 px-6 flex items-center justify-between shadow-xs">
+      {/* ==========================================================================
+         1. FIXED HEADERS BLOCK (HIGH-CONTRAST LIGHT MODE LABELS)
+         ========================================================================== */}
+      <header style={{ backgroundColor: '#ffffff', borderRadius: '16px' }} className="h-20 border border-slate-200/80 px-6 flex items-center justify-between shadow-xs mb-4">
         <div className="flex items-center gap-3">
           <div className="bg-indigo-600 p-2.5 rounded-xl text-white shadow-md shadow-indigo-600/10">
             <Compass className="h-5 w-5" />
@@ -118,25 +118,7 @@ export default function App() {
         </button>
       </header>
 
-      {/* OVERVIEW ANALYTICS ROW CONTAINER */}
-      <section className="grid grid-cols-3 gap-4 my-4">
-        <div className="glass-surface p-4 text-center">
-          <h4 className="text-[9px] font-bold text-slate-400 uppercase tracking-wider mb-0.5">Active Shuttles</h4>
-          <p className="text-sm font-black text-indigo-600">127 BUS LOOPS</p>
-        </div>
-        <div className="glass-surface p-4 text-center">
-          <h4 className="text-[9px] font-bold text-slate-400 uppercase tracking-wider mb-0.5">Terminal Spaces</h4>
-          <p className="text-sm font-black text-slate-800">
-            {metrics?.data?.parkingLots?.[0]?.occupiedSpaces ?? 1420} / {metrics?.data?.parkingLots?.[0]?.totalSpaces ?? 2000}
-          </p>
-        </div>
-        <div className="glass-surface p-4 text-center">
-          <h4 className="text-[9px] font-bold text-slate-400 uppercase tracking-wider mb-0.5">Crowd Concentration</h4>
-          <p className="text-sm font-black text-emerald-600 uppercase">MODERATE</p>
-        </div>
-      </section>
-
-      {/* MIDDLE CONTAINER LAYOUT INTERFACE */}
+      {/* MIDDLE LAYOUT BLOCKS PANEL ROW: ROUTE CONFIG CARD (LEFT) & REAL MAP GRAPHIC VIEW (RIGHT) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
         
         {/* Route Card Input Area Fields Matrix Container (Width 5) */}
@@ -175,7 +157,7 @@ export default function App() {
           </div>
         </div>
 
-        {/* FREE INTERACTIVE GEOGRAPHICAL MAP DISPLAY CARD (Width 7) */}
+        {/* COMPACT MAP WRAPPER (Width 7) */}
         <div className="lg:col-span-7 flex flex-col gap-3">
           <div className="map-viewport-wrapper relative flex-grow">
             <MapContainer center={[25.4450, 81.8950]} zoom={12} zoomControl={true}>
@@ -198,27 +180,16 @@ export default function App() {
             </MapContainer>
           </div>
 
-          {/* ==========================================================================
-             COMPACT INTERACTIVE GOOGLE MAPS REDIRECT LINK CONTAINER PANEL
-             ========================================================================== */}
-          <div className="border border-slate-200/90 rounded-xl bg-slate-50/80 p-3.5 flex justify-between items-center shadow-xs transition-transform transform hover:scale-[1.005]">
+          {/* External Navigation Link Redirect Bar Overlay */}
+          <div className="border border-slate-200/90 rounded-xl bg-slate-50/80 p-3.5 flex justify-between items-center shadow-xs">
             <div className="flex items-center gap-2.5">
-              <div className="bg-emerald-100 p-2 rounded-lg text-emerald-700">
-                <Map size={14} />
-              </div>
+              <div className="bg-emerald-100 p-2 rounded-lg text-emerald-700"><Map size={14} /></div>
               <div>
                 <h4 className="text-xs font-black text-slate-900 tracking-tight">Launch Satellite System Path Router</h4>
                 <p className="text-[10px] text-slate-400 font-medium font-sans">Streams live street vectors via Google Maps framework channels.</p>
               </div>
             </div>
-            
-            <a 
-              href={computedRouteDetails.redirectUrl} 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              onClick={() => confetti({ particleCount: 30 })}
-              className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-[10px] uppercase tracking-wider px-3.5 py-2 rounded-lg flex items-center gap-1.5 transition-all text-none shadow-sm cursor-pointer"
-            >
+            <a href={computedRouteDetails.redirectUrl} target="_blank" rel="noopener noreferrer" onClick={() => confetti({ particleCount: 30 })} className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-[10px] uppercase tracking-wider px-3.5 py-2 rounded-lg flex items-center gap-1.5 transition-all text-none shadow-sm cursor-pointer">
               Launch Maps <ExternalLink size={11} />
             </a>
           </div>
@@ -226,8 +197,10 @@ export default function App() {
 
       </div>
 
-      {/* LOWER PANEL DATA MATRIX SUMMARY */}
-      <div className="glass-surface space-y-4 mt-4">
+      {/* ==========================================================================
+         2. ROUTE SUMMARY FOOTER DRAWER AREA PANELS
+         ========================================================================== */}
+      <footer className="glass-surface space-y-4 mt-4">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
           
           <div className="md:col-span-4 journey-box m-0 shadow-inner">
@@ -247,17 +220,17 @@ export default function App() {
 
         </div>
 
+        {/* Security / Legal Status Line Option info rows */}
         <div className="flex flex-col sm:flex-row justify-between items-center text-[11px] gap-3 pt-2 border-t border-slate-100">
           <p className="text-slate-400 font-bold uppercase tracking-wide font-mono">Security infrastructure and clean water booths remain active 24/7 across all river nodes.</p>
           <a href="tel:112" className="bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 font-bold px-4 py-2 rounded-xl flex items-center gap-1.5 transition-colors cursor-pointer text-none">
             Emergency SOS Desk: Dial 112
           </a>
         </div>
-      </div>
 
-      {/* Advisories Footer */}
-      <footer className="pt-4 text-center text-[9px] font-mono font-bold text-gray-400 uppercase tracking-widest relative">
-        <p>© 2026 Mahakumbh Transit Digital Advisory Group. Safe journey to all pilgrims.</p>
+        <div className="pt-2 text-center text-[9px] font-mono font-bold text-gray-400 uppercase tracking-widest border-t border-slate-100">
+          <p>© 2026 Mahakumbh Transit Digital Advisory Group. Safe journey to all pilgrims.</p>
+        </div>
       </footer>
 
     </div>
