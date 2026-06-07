@@ -1,0 +1,11 @@
+{
+  "name": "kumbhflow",
+  "version": "1.0.0",
+  "description": "Mahakumbh Transportation Planning and Mobility Management System",
+  "scripts": {
+    "init-frontend": "cd frontend && npm init -y && npm install react react-dom lucide-react && npm install -D @vitejs/plugin-react vite",
+    "init-backend": "cd backend && npm init -y && npm install express cors dotenv",
+    "start-backend": "cd backend && node src/routes/transitRoutes.js",
+    "start-frontend": "cd frontend && npx vite"
+  }
+}
